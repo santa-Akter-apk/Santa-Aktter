@@ -1,29 +1,25 @@
-# Santa Akter — WhatsApp Linking Guide
+# Multi WhatsApp Web (Android)
 
-বাংলা নির্দেশিকা ও ২৪ ঘণ্টার Santa Akter guide-session dashboard.
+A free, ad-free Android WebView container with five separate Android WebView data-directory processes. Each account session signs in independently at the official https://web.whatsapp.com/ site; scan the QR using WhatsApp > Linked devices > Link a device.
 
-## Features
-- Bengali WhatsApp Linked Devices instructions.
-- Safety guidance for unexpected linking notifications.
-- 24-hour guide session with server-side expiry.
-- Manual "I have read the guide" acknowledgement.
-- Mobile-friendly layout.
+## Build
 
-## Important limitation
-This app does **not** connect to WhatsApp, send WhatsApp linking notifications, generate or validate WhatsApp linking codes, generate WhatsApp QR codes, or verify a linked device. The dashboard tracks only a Santa Akter guidance session. The session store is in-memory and is cleared when the server restarts or redeploys.
+Requirements: Android SDK (API 35), JDK 17, Gradle 8.9+.
 
-## Run locally
 ```bash
-npm install
-npm start
+gradle assembleDebug
 ```
-Open http://localhost:3000
 
-## Deploy to Render
-1. Push these files to a GitHub repository.
-2. In Render, choose New → Web Service and connect the repository.
-3. Build command: `npm install`
-4. Start command: `npm start`
-5. Deploy. Health check: `/api/health`
+APK output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-No WhatsApp credentials, API keys, OTPs, or linking codes are required.
+## GitHub Actions
+
+Push this project to a GitHub repository's `main` branch or run the **Build Android APK** workflow manually. Download the `MultiWhatsAppWeb-debug-apk` artifact from the workflow run.
+
+## Important limitations
+
+- This is an independent browser wrapper, not an official WhatsApp app and not affiliated with Meta/WhatsApp.
+- WhatsApp controls whether Web sessions are accepted and may change its web requirements. Linking unofficial wrappers may create account/security risk; use the official WhatsApp apps or browser if reliability is essential.
+- Android process management, WebView provider versions, device memory, and WhatsApp's policies can affect simultaneous sessions. Five app slots do not guarantee five concurrent logged-in sessions.
+- This starter build does not claim background message notifications, chat scraping, or automatic login. QR linking is manual and remains controlled by WhatsApp.
+- The app has no ads, analytics SDK, subscription, or payment code.
